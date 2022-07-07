@@ -10,10 +10,22 @@
 
 ## Commit message prefix rules
 
+When you would save commit in dev environment, we could use one-line command:
+
+```bash
+git commit --message="some commit message here."
+```
+
 | prefix | intentions |
 | --- | --- |
 | chore: | Done some work |
 | feat: | Adding some feature |
 | refactor: | Refactoring with src |
 | fix: | Finalized src with design |
- 
+
+With this prefixing rules, it requires, for example:
+
+```bash
+git commit --message="chore: Created django-app with skelton."
+git commit --message="fix: Fixed typo."
+```
