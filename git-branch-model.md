@@ -1,5 +1,7 @@
 # Branch Stategy
 
+Examples of basic `git` operations are described in the [PR](https://github.com/hwakabh/hwakabh.github.io/pull/27#issuecomment-1177563907).
+
 ## branch naming conventions
 
 | prefix | stands for | example | purpose |
