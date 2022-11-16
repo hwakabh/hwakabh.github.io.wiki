@@ -1,5 +1,3 @@
-# Backend API Design
-
 ## URI Patterns
 
 - `blogPost` objects
