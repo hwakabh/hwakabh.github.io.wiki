@@ -1,5 +1,6 @@
 # Branch Stategy
-Ref: https://github.com/hwakabh/hwakabh.github.io/issues/86#issue-2122214120
+[Ref](https://github.com/hwakabh/hwakabh.github.io/issues/86#issue-2122214120)
+
 Examples of basic `git` operations are described in the [PR](https://github.com/hwakabh/hwakabh.github.io/pull/27#issuecomment-1177563907).
 
 ## branch naming conventions
