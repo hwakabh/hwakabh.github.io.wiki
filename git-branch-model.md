@@ -87,7 +87,7 @@ For example:
 
 Please not that the name of topic branch will be used for PR Labeler, so that the PR labels will be depended on name of branch, which you created in local environment and pushed into remotes.
 
-### Pull Requests
+### Pull Requests/Issues
 Same as branch names and commit messages, we will expect that PR/Issue title would also align the conventional-commits specs.
 For example:
 
