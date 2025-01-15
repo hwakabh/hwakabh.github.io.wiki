@@ -2,7 +2,11 @@ Welcome to the hwakabh.github.io wiki!
 
 TBD: [Ref](https://github.com/hwakabh/hwakabh.github.io/issues/42#issuecomment-1908565451)
 
-Arch master link: [Ref](https://github.com/hwakabh/hwakabh.github.io?tab=readme-ov-file#architecture)
+## HLD
+The high-level design of this project are below:
+
+<img src="https://raw.githubusercontent.com/hwakabh/hwakabh.github.io/refs/heads/main/app-diagram.drawio.svg">
+
 
 ## application designs
 Since this repo is monorepo, where we have both code base of frontend and backend
