@@ -6,7 +6,7 @@ Since one of the aims of this project is to leverage full-stack features of GitH
 ### PR Management
 
 
-## Workflows related to Git branches
+## Workflows and deploys
 As described in [`git branch model` section](https://github.com/hwakabh/hwakabh.github.io/wiki/git-branch-model), we will maintain both frontend/backend code basis with the branches: `main`, `release`, and topic branches.
 
 ### Tests CI
