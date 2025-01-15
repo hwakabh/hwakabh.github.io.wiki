@@ -7,7 +7,7 @@ Arch master link: [Ref](https://github.com/hwakabh/hwakabh.github.io?tab=readme-
 ## application designs
 Since this repo is monorepo, where we have both code base of frontend and backend
 - **Frontend should be responsible for rendering responses from backend with least logics as SPA**
-- Will adopt Vue as frontend framework for building SPA with using: TypeScript and vue ecosystems such as vite or vue-router
+- Will adopt Vue as frontend framework for building SPA with using: TypeScript and vue ecosystems such as `vite` or `vue-router`
 - **Backend should become dedicated and stateless API for Vue frontend, where basically almost all of the data, except static contents to render will return from API**
 - Will use Express as backend framework, which runs on Node.js
 
