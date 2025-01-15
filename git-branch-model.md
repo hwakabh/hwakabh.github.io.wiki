@@ -1,4 +1,4 @@
-# Branch Stategy
+## Branch Stategy
 For developments/maintenances of this project, we will consider the following Git branch models. \
 Since this repository has been a monorepo, where the code bases of both frontend and backend exist in the same repo, we need to also utilize CI/CD pipelines with proper Git branch models.
 
@@ -18,6 +18,8 @@ The overview of branch models and its pipeline considerations are described in t
 - The branch for managing releases
 - Be generally expected to be updated by merging `main` into `releases`
 - Typically we will not expect to update this branch directly, instead `git-pr-release` will generate Release PR automatically, targeted from `main` into `releases`
+
+Please also refer [Deployment & Pipelines sections](https://github.com/hwakabh/hwakabh.github.io/wiki/Deployment-&-Pipelines) for what actions/jobs will be triggered in the changes of each branch.
 
 Considering above, the example developer workflow with Git branches will be like:
 ```shell
@@ -43,32 +45,59 @@ git push origin feat/your_new_branch_name
 # Then create PR in remote repository
 ```
 
-## branch naming conventions
+## Naming conventions
+For better visibility and effective change managements, generally we will align [conventional-commits](https://www.conventionalcommits.org/en/v1.0.0/) specs in the name of both each commit and branch.
 
-| prefix | stands for | example | purpose |
-| --- | --- | --- | --- |
-| `feat/` | feature | `feat/add_awesome_function` | Adding new features to src |
-| `sc/` | sanity check | `sc/verify_some_feature` | Just checking some features with e2e operations |
-| `bf/` | bugfix | `bf/fix_some_minor_error` | Fixing some errors in src |
-
-## Commit message prefix rules
-
-When you would save commit in dev environment, we could use one-line command:
-
-```bash
-git commit --message="some commit message here."
-```
+### Commit messages
 
 | prefix | intentions |
 | --- | --- |
-| chore: | Done some work |
+| chore: | Done some work, mainly not related to code basis |
 | feat: | Adding some feature |
 | refactor: | Refactoring with src |
 | fix: | Finalized src with design |
+| ci: | Changes related to CI/CD pipelines |
 
-With this prefixing rules, it requires, for example:
+When you would save your changes as commits, we could use one-line command `git commit --message="..."`, with this prefixing rules, it requires, for example:
 
 ```bash
 git commit --message="chore: Created django-app with skelton."
-git commit --message="fix: Fixed typo."
+git commit --message="fix: typo in functions()."
 ```
+
+In case you need to update the commit messages, which has been already committed:
+
+```shell
+git commit --amend --message="fix: typo"
+
+# if you have already pushed the changes to remotes (note that this will change histories in remote)
+git checkout ${your_branch}
+git push -f origin ${your_branch}
+```
+
+### Topic branches
+Same as commit messages, the name of topic branches will also be expected to follow the conventional-commits spec, and the short descriptions of each topic branch should be followed kebab-cases. \
+For example:
+
+| prefix | stands for | example | purpose |
+| --- | --- | --- | --- |
+| `feat/` | feature | `feat/add-awesome-function` | Adding new features to src |
+| `docs/` | documentations | `docs/updated-usage-section` | Updated specific sections in README.md |
+| `fix/` | bugfix | `fix/some-minor-error` | Fixing some errors in src |
+
+Please not that the name of topic branch will be used for PR Labeler, so that the PR labels will be depended on name of branch, which you created in local environment and pushed into remotes.
+
+### Pull Requests
+Same as branch names and commit messages, we will expect that PR/Issue title would also align the conventional-commits specs.
+For example:
+
+```text
+ci: review release CI triggers and Git branch model
+```
+
+For validating PR titles, we use GitHub Apps called [`Semantic PRs`](https://github.com/apps/semantic-prs). \
+The allowed prefix categories are defined in its configs (`.github/semantic.yml`), and please visit [the sources](https://github.com/Ezard/semantic-prs) for more details.
+
+For validating Issue titles, we use custom GitHub Actions `hwakabh/semantic-issue-action`. \
+This action will check issue title is aligned conventional-commits spec or not, when the issue would be opened/updated. \
+Please see [the sources](https://github.com/hwakabh/semantic-issue-action) for more details.
